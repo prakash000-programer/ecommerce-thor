@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 
 export default function Navbar() {
@@ -9,9 +9,10 @@ export default function Navbar() {
     <header className="navbar">
       <Link className="brand" to="/">Ecommerce Starter</Link>
       <nav aria-label="Main navigation">
-        <Link to="/">Home</Link>
-        <Link to="/admin">Admin</Link>
-        <Link to="/cart">Cart ({itemCount})</Link>
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/products">Products</NavLink>
+        <NavLink to="/admin">Admin</NavLink>
+        <NavLink to="/cart">Cart ({itemCount})</NavLink>
       </nav>
     </header>
   );
