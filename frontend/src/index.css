@@ -1,0 +1,56 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f7f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: #3157c8; }
+button, .button-link {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  background: #3157c8;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button-link:hover { background: #2444a8; }
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(1.25rem, calc((100% - 1080px) / 2));
+  background: white;
+  border-bottom: 1px solid #e4e7ef;
+}
+.brand { color: inherit; font-weight: 700; text-decoration: none; }
+.navbar nav { display: flex; gap: 1rem; }
+.navbar nav a { text-decoration: none; }
+.page { width: min(1080px, calc(100% - 2rem)); min-height: 75vh; margin: 2rem auto; }
+.hero { padding: 3rem 2rem; margin-bottom: 2rem; background: #eaf0ff; border-radius: 12px; }
+.hero h1 { margin: 0.25rem 0 0.75rem; font-size: clamp(2rem, 5vw, 3.25rem); }
+.eyebrow { color: #3157c8; font-weight: 700; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.product-card, .admin-section { padding: 1rem; background: white; border: 1px solid #e4e7ef; border-radius: 10px; }
+.product-card h2 { font-size: 1.15rem; }
+.product-image { display: grid; min-height: 130px; place-items: center; color: #69738a; background: #eef0f5; border-radius: 6px; }
+.product-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.cart-list { padding: 0; list-style: none; }
+.cart-list li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #e4e7ef; }
+.cart-total { font-size: 1.2rem; font-weight: 700; }
+.notice { padding: 0.75rem; background: #fff3cd; border-radius: 6px; }
+.admin-section { margin: 1rem 0; }
+.footer { padding: 1.5rem; text-align: center; color: #69738a; border-top: 1px solid #e4e7ef; }
+
+@media (max-width: 520px) {
+  .navbar { align-items: flex-start; flex-direction: column; }
+  .cart-list li { grid-template-columns: 1fr auto; }
+  .cart-list li button { grid-column: 1 / -1; justify-self: start; }
+}
