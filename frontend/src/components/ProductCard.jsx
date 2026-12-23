@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import {
@@ -7,6 +6,15 @@ import {
   getProductStock,
 } from "../utils/productUtils.js";
 import ProductImage from "./ProductImage.jsx";
+
+function getInitials(name) {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -39,40 +47,30 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="product-card">
-      <Link className="product-card-media" to={detailPath} aria-label={`View ${product.name}`}>
-        <ProductImage product={product} />
+      <Link
+        className="product-image-link"
+        to={`/product/${product.id}`}
+        aria-label={`View details for ${product.name}`}
+      >
+        <div className="product-image" style={{ background: product.accent }}>
+          {product.tag && <span className="product-tag">{product.tag}</span>}
+          <span aria-hidden="true">{getInitials(product.name)}</span>
+        </div>
       </Link>
 
-      <div className="product-card-body">
-        <div className="product-card-tags">
-          {category && <span className="badge badge-category">{category}</span>}
-          {stock.label && (
-            <span className={`badge badge-stock badge-${stock.status}`}>{stock.label}</span>
-          )}
+      <div className="product-body">
+        <div className="product-meta">
+          <span>{product.category || "Featured"}</span>
+          <span className="product-rating">★ {Number(product.rating || 4.8).toFixed(1)}</span>
         </div>
-
-        <h3 className="product-card-title">
-          <Link to={detailPath}>{product.name}</Link>
+        <h3>
+          <Link to={`/product/${product.id}`}>{product.name}</Link>
         </h3>
-
-        {product.description && (
-          <p className="product-card-description">{product.description}</p>
-        )}
-      </div>
-
-      <div className="product-card-footer">
-        <strong className="product-price">{formatPrice(product.price)}</strong>
-        <div className="product-card-actions">
-          <Link className="button-link button-secondary button-sm" to={detailPath}>
-            Details
-          </Link>
-          <button
-            type="button"
-            className="button-sm"
-            onClick={handleAddToCart}
-            disabled={!stock.canPurchase}
-          >
-            {!stock.canPurchase ? "Out of stock" : justAdded ? "Added" : "Add to cart"}
+        <p className="product-desc">{product.description}</p>
+        <div className="product-card-footer">
+          <strong className="price">${Number(product.price).toFixed(2)}</strong>
+          <button type="button" className="btn-sm" onClick={() => addToCart(product)}>
+            Add to cart
           </button>
         </div>
       </div>
