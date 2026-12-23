@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../../components/ProductCard.jsx";
+import { EmptyState, ErrorState, LoadingState } from "../../components/StatusState.jsx";
 import { getProducts } from "../../services/api.js";
 
 export default function Home() {

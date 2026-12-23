@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
+import {
+  formatPrice,
+  getProductCategory,
+  getProductStock,
+} from "../utils/productUtils.js";
+import ProductImage from "./ProductImage.jsx";
 
 function getInitials(name) {
   return name
@@ -12,6 +18,32 @@ function getInitials(name) {
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef(null);
+
+  const category = getProductCategory(product);
+  const stock = getProductStock(product);
+  const detailPath = `/products/${encodeURIComponent(String(product.id))}`;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  function handleAddToCart() {
+    if (!stock.canPurchase) {
+      return;
+    }
+    addToCart(product);
+    setJustAdded(true);
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => setJustAdded(false), 1200);
+  }
 
   return (
     <article className="product-card">
