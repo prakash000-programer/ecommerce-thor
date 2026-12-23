@@ -1,15 +1,26 @@
 {
-  "name": "ecommerce-backend",
-  "private": true,
+  "name": "backend_thor",
   "version": "1.0.0",
-  "type": "module",
+  "description": "",
+  "main": "app.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "cors": "latest",
-    "dotenv": "latest",
-    "express": "latest"
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
